@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMR | 19</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#070812;
+ color:white;
+ font-family:Arial,sans-serif;
+ overflow:hidden;
+}
+
+.screen{
+ min-height:100vh;
+ min-height:100svh;
+ display:none;
+ position:relative;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ padding:25px 16px;
+ background:
+ radial-gradient(ellipse at 50% 40%,#172239,#070812 75%);
+}
+
+.screen.active{
+ display:flex;
+ animation:fade 1.2s ease;
+}
+
+@keyframes fade{
+ from{opacity:0}
+ to{opacity:1}
+}
+
+h1{
+ font-family:Georgia,serif;
+ font-size:clamp(2.8rem,10vw,5.5rem);
+ line-height:1.05;
+ margin:12px 0;
+ text-shadow:0 0 30px #ff70b766;
+}
+
+.pink{color:#ff80bd}
+.blue{color:#91dcff}
+
+.tag{
+ letter-spacing:5px;
+ color:#91dcff;
+ font-size:12px;
+}
+
+p{
+ line-height:1.9;
+ color:#e5e5ef;
+}
+
+button{
+ border:0;
+ border-radius:40px;
+ padding:15px 32px;
+ background:linear-gradient(100deg,#ff70b7,#68bce9);
+ color:white;
+ font-weight:bold;
+ letter-spacing:1px;
+ cursor:pointer;
+ margin-top:20px;
+ font-size:14px;
+ box-shadow:0 0 30px #ff70b755;
+}
+
+button:disabled{
+ opacity:.3;
+ cursor:not-allowed;
+}
+
+canvas{
+ width:min(94vw,600px);
+ height:min(65vh,600px);
+ display:block;
+}
+
+#artScreen{gap:8px}
+
+#sceneTitle{
+ font-size:clamp(1.7rem,6vw,3rem);
+ margin:5px;
+}
+
+#sceneText{
+ max-width:550px;
+ margin:0 auto;
+}
+
+#letterScreen{
+ overflow-y:auto;
+ justify-content:flex-start;
+}
+
+.letter{
+ max-width:760px;
+ width:100%;
+ text-align:right;
+ direction:rtl;
+ line-height:2.1;
+ background:#ffffff0b;
+ border:1px solid #ffffff22;
+ padding:24px;
+ border-radius:20px;
+ margin:20px auto;
+}
+
+.letter p{
+ color:#fff;
+ margin:0 0 15px;
+}
+
+.small{
+ font-size:12px;
+ color:#aebbd1;
+}
+
+@media(max-width:600px){
+ canvas{
+  width:94vw;
+  height:94vw;
+  max-height:55vh;
+ }
+ .letter{
+  padding:18px;
+  font-size:14px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="song" src="music/birthday.mp3.mp3" preload="auto"></audio>
+
+<!-- INTRO -->
+<section class="screen active" id="intro">
+ <div class="tag">A SPECIAL DAY IS WAITING</div>
+ <h1>IT'S YOUR<br><span class="pink">DAY, AMR!</span></h1>
+ <p>19 looks good on you. Let's make it memorable. 😂</p>
+ <button id="startButton">LET'S BEGIN ✨</button>
+ <div class="small">Turn your sound on</div>
+</section>
+
+<!-- DRAWING EXPERIENCE -->
+<section class="screen" id="artScreen">
+ <div class="tag" id="sceneTag">THE CELEBRATION BEGINS</div>
+ <h2 id="sceneTitle" class="pink">A LITTLE MAGIC...</h2>
+ <canvas id="art" width="700" height="700"></canvas>
+ <p id="sceneText">Just wait... something is being drawn for you.</p>
+</section>
+
+<!-- MESSAGE READY -->
+<section class="screen" id="listenScreen">
+ <div class="tag">A LITTLE NOTE FOR YOU</div>
+ <h1 class="pink">JUST FOR<br><span class="blue">YOU</span></h1>
+ <div style="font-size:55px;margin:20px">✦ ♡ ✦</div>
+ <h2 class="blue">YOUR MESSAGE IS READY</h2>
+ <button id="openButton" disabled>OPEN YOUR MESSAGE</button>
+</section>
+
+<!-- PERSONAL LETTER -->
+<section class="screen" id="letterScreen">
+ <div class="tag">A MESSAGE FROM ME TO YOU</div>
+ <h1 class="pink">JUST FOR YOU</h1>
+
+ <div class="letter">
+
+  <p>عمرو أنا عارفة إنك كتير بتبقى زعلان إن 19 سنة عدّوا من عمرك وحاسس إنك لسه معملتش حاجة تفضل أو حاجة تكون فخور بيها، بس أنا عايزاك تعرف إن عمرك ما ضاعش ، وإن مش معنى إنك لسه موصلتش للحاجة اللي نفسك فيها إنك متأخّر أو إنك معملتش حاجة.</p>
+
+  <p>إنت لسه في بداية حياتك، ولسه قدامك فرص كتير جدًا تعمل فيها حاجات أكبر بكتير من اللي متخيلها، ومش لازم تكون حققت كل أحلامك في سن 19 سنة. يمكن الطريق اللي إنت فيه دلوقتي مش هو بالظبط الطريق اللي كنت بتتمنى تمشي فيه، بس دا مش معناه إن حلمك انتهى أو إنك مش ممكن توصل لحاجة بتحبها وتكون مميز فيها.</p>
+
+  <p>وإن شاء الله أشوفك من أشطر الناس في مجالك، وأشوفك بتعمل حاجات عظيمة، ويمكن كمان تحقق حلمك في العمارة بطريقتك، وتبقى فخور بنفسك وبكل خطوة عملتها.</p>
+
+  <p>أنا مبسوطة إني عرفتك، ومبسوطة إننا بقينا أصحاب، وإن كان ليا نصيب إني أتعرف على شخص زيك وسط كل الناس دي. ويارب السنة الجديدة تكون بداية لحاجات كتير حلوة ليك، وتبطل جلد ذات شوية بقى عشان الموضوع زاد عن حده 😂</p>
+
+  <p>كل سنة وإنت طيوب يا عمرو، وعقبال سنين كتير تكون فيها أقرب لكل حاجة نفسك فيها ❣️.</p>
+
+  <p>أحلى وأروج 19 سنة في الدنيا يا عم 😂، أكيد عيد ميلادك دا أحلى من الي فاتوا لأننا موجودين معاك 😂❣️.</p>
+
+ </div>
+
+ <h2 class="blue">HAPPY 19TH BIRTHDAY, AMR ❤️</h2>
+</section>
+
+<script>
+const canvas = document.getElementById("art");
+const ctx = canvas.getContext("2d");
+const song = document.getElementById("song");
+
+let started = false;
+let ended = false;
+let animationFrame = 0;
+let startTime = 0;
+let duration = 240;
+let currentScene = -1;
+
+const $ = id => document.getElementById(id);
+
+function screen(id){
+ document.querySelectorAll(".screen").forEach(s=>{
+  s.classList.remove("active");
+ });
+ $(id).classList.add("active");
+}
+
+// BASIC DRAWING TOOLS
+
+function clear(){
+ ctx.clearRect(0,0,700,700);
+}
+
+function line(points,progress,color="#fff",width=4,close=false){
+ if(progress<=0)return;
+
+ let lengths=[];
+ let total=0;
+
+ for(let i=1;i<points.length;i++){
+  let d=Math.hypot(
+   points[i][0]-points[i-1][0],
+   points[i][1]-points[i-1][1]
+  );
+  lengths.push(d);
+  total+=d;
+ }
+
+ if(close){
+  let d=Math.hypot(
+   points[0][0]-points[points.length-1][0],
+   points[0][1]-points[points.length-1][1]
+  );
+  lengths.push(d);
+  total+=d;
+ }
+
+ let remaining=total*Math.min(1,progress);
+
+ ctx.beginPath();
+ ctx.moveTo(points[0][0],points[0][1]);
+
+ for(let i=1;i<points.length+(close?1:0);i++){
+  let a=points[i-1];
+  let b=points[i%points.length];
+  let d=lengths[i-1];
+
+  if(remaining>=d){
+   ctx.lineTo(b[0],b[1]);
+   remaining-=d;
+  }else{
+   let t=remaining/d;
+   ctx.lineTo(
+    a[0]+(b[0]-a[0])*t,
+    a[1]+(b[1]-a[1])*t
+   );
+   break;
+  }
+ }
+
+ ctx.strokeStyle=color;
+ ctx.lineWidth=width;
+ ctx.lineCap="round";
+ ctx.lineJoin="round";
+ ctx.stroke();
+}
+
+function ellipsePoints(cx,cy,rx,ry,start=0,end=Math.PI*2,n=70){
+ let pts=[];
+ for(let i=0;i<=n;i++){
+  let a=start+(end-start)*i/n;
+  pts.push([
+   cx+Math.cos(a)*rx,
+   cy+Math.sin(a)*ry
+  ]);
+ }
+ return pts;
+}
+
+function circle(x,y,r,p,color,width=4){
+ line(ellipsePoints(x,y,r,r),p,color,width,true);
+}
+
+function star(x,y,r,p,color){
+ let pts=[];
+ for(let i=0;i<10;i++){
+  let a=-Math.PI/2+i*Math.PI/5;
+  let rr=i%2===0?r:r*.4;
+  pts.push([
+   x+Math.cos(a)*rr,
+   y+Math.sin(a)*rr
+  ]);
+ }
+ line(pts,p,color,3,true);
+}
+
+// BALLOONS DRAWING
+
+function drawBalloon(x,y,w,h,p,color,label){
+ let shape=ellipsePoints(x,y,w,h,0,Math.PI*2,90);
+
+ line(shape,p,color,4,true);
+
+ if(p>.8){
+  line([
+   [x,y+h],
+   [x-5,y+h+12],
+   [x+4,y+h+23],
+   [x,y+h+35]
+  ],1,"#aab8d0",2);
+ }
+
+ if(label && p>.7){
+  ctx.fillStyle=color;
+  ctx.font="bold 58px Georgia";
+  ctx.textAlign="center";
+  ctx.fillText("19",x,y+17);
+ }
+}
+
+function balloons(p){
+ clear();
+
+ let positions=[
+  [120,180,53,75,"#ff80bd"],
+  [275,125,47,68,"#91dcff"],
+  [445,180,55,76,"#ffffff"],
+  [575,110,42,60,"#ff80bd"],
+  [350,330,85,112,"#ff80bd"]
+ ];
+
+ positions.forEach((b,i)=>{
+  let local=Math.max(0,Math.min(1,(p-i*.09)/.35));
+  drawBalloon(
+   b[0],b[1],b[2],b[3],
+   local,b[4],i===4
+  );
+ });
+
+ for(let i=0;i<12;i++){
+  let x=55+(i*53)%590;
+  let y=60+(i*97)%570;
+  let q=Math.max(0,Math.min(1,(p-.3-i*.025)/.3));
+
+  if(q>0)star(x,y,13,q,"#fff");
+ }
+}
+
+// CAT DRAWN BY CODE
+
+function cat(p){
+ clear();
+
+ const white="#f5f2ed";
+ const black="#333744";
+ const gray="#aab0bd";
+ const pink="#ff9cc9";
+
+ // Ears
+ line([[245,260],[215,125],[315,205]],p,white,8);
+ line([[385,205],[485,125],[455,260]],p,white,8);
+
+ // Inner ears
+ line([[245,220],[232,155],[290,207]],p*.8,pink,4);
+ line([[385,207],[468,155],[455,220]],p*.8,pink,4);
+
+ // Face
+ line(ellipsePoints(350,300,145,125),p,white,9,true);
+
+ // Body
+ line(ellipsePoints(350,495,115,145,-.1,Math.PI*2,90),p,white,9,true);
+
+ // Fur patches
+ line([[230,265],[250,230],[290,218],[310,245],[300,295],[265,315]],p,black,10,true);
+ line([[390,220],[430,230],[465,270],[445,310],[410,300]],p,black,10,true);
+ line([[270,425],[310,400],[335,450],[315,520],[275,545]],p,gray,10,true);
+ line([[390,455],[435,420],[450,495],[420,550]],p,black,10,true);
+
+ // Eyes
+ circle(300,300,17,p,black,6);
+ circle(400,300,17,p,black,6);
+
+ if(p>.6){
+  circle(305,295,5,1,"#fff",3);
+  circle(405,295,5,1,"#fff",3);
+ }
+
+ // Nose and mouth
+ line([[340,330],[350,340],[360,330]],p,pink,5);
+ line([[350,340],[350,357],[330,370]],p,white,3);
+ line([[350,357],[370,370]],p,white,3);
+
+ // Whiskers
+ line([[285,340],[220,325]],p,white,3);
+ line([[285,355],[220,360]],p,white,3);
+ line([[415,340],[480,325]],p,white,3);
+ line([[415,355],[480,360]],p,white,3);
+
+ // Tail
+ line(
+  ellipsePoints(245,555,75,42,0,Math.PI*1.8,60),
+  p,black,13
+ );
+
+ // Paws
+ line([[290,620],[300,645],[340,645],[350,625]],p,white,7);
+ line([[355,625],[365,645],[405,645],[415,620]],p,white,7);
+
+ if(p>.9){
+  ctx.fillStyle="#ff80bd";
+  ctx.font="25px Georgia";
+  ctx.textAlign="center";
+  ctx.fillText("✦",170,200);
+  ctx.fillText("✦",530,220);
+ }
+}
+
+// CAKE DRAWING
+
+function cake(p){
+ clear();
+
+ const pink="#ff80bd";
+ const blue="#91dcff";
+ const white="#fff";
+
+ // Bottom tier
+ line([
+  [155,440],[545,440],[545,560],
+  [350,625],[155,560],[155,440]
+ ],p,pink,6);
+
+ line([[155,440],[350,500],[545,440]],p,white,5);
+
+ // Upper tier
+ line([
+  [225,325],[475,325],[475,435],
+  [350,475],[225,435],[225,325]
+ ],p,blue,6);
+
+ line([[225,325],[350,370],[475,325]],p,white,5);
+
+ // Cream details
+ line([
+  [225,350],[250,365],[255,395],[270,395],
+  [280,370],[300,380],[310,410],[330,410],
+  [340,380],[360,390],[375,415],[395,415],
+  [410,380],[435,375],[450,390],[475,365]
+ ],p,white,5);
+
+ // Candles and flames
+ [285,350,415].forEach((x,i)=>{
+  let q=Math.max(0,Math.min(1,(p-i*.12)/.35));
+
+  line([[x,325],[x,250]],q,pink,7);
+
+  if(p>.7){
+   let flame=ellipsePoints(x,235,9,19,0,Math.PI*2,30);
+   line(flame,Math.min(1,(p-.7)*3),"#ffd36b",4,true);
+  }
+ });
+
+ // Decorations
+ for(let i=0;i<7;i++){
+  let x=190+i*52;
+  let q=Math.max(0,Math.min(1,(p-.5-i*.03)/.25));
+  circle(x,490,8,q,i%2?blue:pink,4);
+ }
+
+ if(p>.85){
+  ctx.fillStyle=white;
+  ctx.font="bold 35px Georgia";
+  ctx.textAlign="center";
+  ctx.fillText("19",350,585);
+ }
+}
+
+// GIFT DRAWING
+
+function gift(x,y,s,p,color){
+ line([[x,y],[x+s,y],[x+s,y+s],[x,y+s],[x,y]],p,color,5);
+ line([[x+s/2,y],[x+s/2,y+s]],p,"#fff",4);
+ line([[x,y+s*.28],[x+s,y+s*.28]],p,"#fff",4);
+ line([[x+s/2,y],[x+s*.25,y-25],[x,y-20]],p,color,4);
+ line([[x+s/2,y],[x+s*.75,y-25],[x+s,y-20]],p,color,4);
+}
+
+function gifts(p){
+ clear();
+
+ gift(130,300,145,p,"#ff80bd");
+
+ gift(
+  410,340,120,
+  Math.max(0,(p-.3)/.7),
+  "#91dcff"
+ );
+
+ gift(
+  280,490,105,
+  Math.max(0,(p-.55)/.45),
+  "#fff"
+ );
+
+ for(let i=0;i<12;i++){
+  let q=Math.max(0,Math.min(1,(p-.6-i*.025)/.25));
+  star(80+(i*49)%550,100+(i*71)%480,12,q,"#ffcf78");
+ }
+}
+
+// BIG FIREWORKS FINALE
+
+function fireworks(p){
+ clear();
+
+ const colors=[
+  "#ff80bd",
+  "#91dcff",
+  "#ffffff",
+  "#ffd36b",
+  "#c9a7ff",
+  "#ffb36b"
+ ];
+
+ // Many simultaneous bursts across the sky
+ const bursts=[
+  [.01,120,190],
+  [.05,350,130],
+  [.09,570,210],
+  [.14,230,340],
+  [.18,490,360],
+  [.22,90,120],
+  [.26,390,230],
+  [.30,620,110],
+  [.34,180,260],
+  [.38,520,300],
+  [.42,330,100],
+  [.46,100,390],
+  [.50,600,400],
+  [.54,270,180],
+  [.58,460,150],
+  [.62,170,100],
+  [.66,530,190],
+  [.70,340,370],
+  [.74,80,270],
+  [.78,610,300],
+  [.82,240,160],
+  [.86,440,400],
+  [.90,350,250],
+  [.94,150,350]
+ ];
+
+ bursts.forEach((burst,j)=>{
+  const start=burst[0];
+  const x=burst[1];
+  const y=burst[2];
+
+  const age=(p-start)/.18;
+
+  if(age<0 || age>1)return;
+
+  const radius=15+age*105;
+  const fade=Math.sin(age*Math.PI);
+
+  ctx.save();
+  ctx.globalAlpha=Math.max(0,fade);
+
+  const color=colors[j%colors.length];
+  const count=42;
+
+  // Main explosion rays
+  for(let i=0;i<count;i++){
+   const angle=(i/count)*Math.PI*2;
+   const variation=.65+((i*17+j*13)%35)/100;
+   const length=radius*variation;
+
+   const sx=x+Math.cos(angle)*length*.12;
+   const sy=y+Math.sin(angle)*length*.12;
+
+   const ex=x+Math.cos(angle)*length;
+   const ey=y+Math.sin(angle)*length;
+
+   line([[sx,sy],[ex,ey]],1,color,2.5);
+
+   // Bright sparks
+   circle(ex,ey,2.5,1,"#ffffff",1.5);
+  }
+
+  // Inner glowing ring
+  circle(x,y,radius*.25,1,"#ffffff",2);
+
+  ctx.restore();
+ });
+
+ // Extra scattered stars
+ for(let i=0;i<55;i++){
+  let x=(i*137+35)%680;
+  let y=(i*83+40)%650;
+
+  let q=Math.max(0,Math.min(1,(p-.05-i*.006)/.2));
+
+  if(q>0)star(x,y,5,q,"#ffffff");
+ }
+}
+
+// SCENE ORDER
+
+const scenes=[
+ {
+  at:0,
+  title:"LET THE BALLOONS RISE",
+  text:"يا عمرو، استعد... إحنا لسه بادئين 😂",
+  draw:balloons
+ },
+ {
+  at:.18,
+  title:"A LITTLE SURPRISE",
+  text:"",
+  draw:cat
+ },
+ {
+  at:.38,
+  title:"TIME FOR SOMETHING SWEET",
+  text:"التورتة بتتجهز، محدش يستعجل 😂",
+  draw:cake
+ },
+ {
+  at:.57,
+  title:"OPENING THE FUN",
+  text:"معلش على كمية الهدايا، اتحمسنا شوية.",
+  draw:gifts
+ },
+ {
+  at:.76,
+  title:"THE BIG CELEBRATION",
+  text:"19 سنة؟ خلاص بقيت من كبار السن 😂",
+  draw:fireworks
+ }
+];
+
+// ANIMATION
+
+function animate(){
+ if(!started || ended)return;
+
+ let elapsed=(performance.now()-startTime)/1000;
+ let progress=Math.min(1,elapsed/duration);
+
+ let index=0;
+
+ for(let i=0;i<scenes.length;i++){
+  if(progress>=scenes[i].at)index=i;
+ }
+
+ if(index!==currentScene){
+  currentScene=index;
+
+  $("sceneTitle").textContent=scenes[index].title;
+  $("sceneText").textContent=scenes[index].text;
+  $("sceneTag").textContent="AMR'S BIRTHDAY EXPERIENCE";
+ }
+
+ let nextAt=scenes[index+1]?.at ?? 1;
+
+ let local=(progress-scenes[index].at)/(nextAt-scenes[index].at);
+
+ scenes[index].draw(Math.min(1,Math.max(0,local)));
+
+ animationFrame=requestAnimationFrame(animate);
+}
+
+// FIRST CLICK: START EVERYTHING
+
+function start(){
+ if(started)return;
+
+ started=true;
+
+ screen("artScreen");
+
+ song.volume=.85;
+
+ song.play().catch(()=>{
+  $("sceneText").textContent=
+   "تعذر تشغيل الأغنية. راجع اسم الملف ومكانه.";
+ });
+
+ startTime=performance.now();
+
+ if(song.duration && isFinite(song.duration)){
+  duration=song.duration;
+ }else{
+  song.addEventListener("loadedmetadata",()=>{
+   if(isFinite(song.duration)){
+    duration=song.duration;
+   }
+  },{once:true});
+ }
+
+ animate();
+}
+
+$("startButton").addEventListener("click",start);
+
+// SONG ENDS: SHOW MESSAGE BUTTON
+
+song.addEventListener("ended",()=>{
+ ended=true;
+
+ cancelAnimationFrame(animationFrame);
+
+ screen("listenScreen");
+
+ $("openButton").disabled=false;
+});
+
+// SECOND CLICK: OPEN PERSONAL MESSAGE
+
+$("openButton").addEventListener("click",()=>{
+ if(!ended)return;
+
+ screen("letterScreen");
+});
+
+</script>
+</body>
+</html>
